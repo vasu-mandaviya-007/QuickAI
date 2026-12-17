@@ -1,0 +1,186 @@
+/* Outfit Sans Serif font */
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap");
+
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+* {
+  font-family: "Outfit", sans-serif;
+}
+
+/* *::-webkit-scrollbar {
+  background-color: black;
+}
+
+
+&:where(.dark) *::-webkit-scrollbar-thumb{
+  background-color: #5044e5;
+  border: 4px solid black;
+  border-radius: 9999px;
+} */
+
+/* Light mode */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 10px;
+  cursor: grab;
+}
+
+/* Dark mode */
+.dark ::-webkit-scrollbar-track {
+  background: #111;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #555;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-primary: #5044e5;
+  /* --color-dark-primary : #2b2b28; */
+  --color-dark-primary: #1e1e20;
+  --color-dark-secondary: #161616;
+  /* --color-dark-secondary: #1b1b1f; */
+  --color-dark-box-bg: #232323;
+
+  --color-dark-input: #282828;
+
+  /* Gradient Button */
+  --color-third: #6366f1;
+  --color-via: #3b82f6;
+  --color-to: #06b6d4;
+}
+
+@keyframes scale {
+  0% {
+    scale: 0.8;
+  }
+  50% {
+    scale: 0.9;
+  }
+  100% {
+    scale: 1.1;
+  }
+}
+
+@utility gradient-btn {
+  @apply from-indigo-500 via-blue-500 to-cyan-500;
+}
+
+.form-input:focus {
+  border-color: #86b7fe;
+  outline: 0;
+  /* filter: ; */
+  box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.25);
+}
+
+.css-qxc2i0-MuiButtonBase-root-MuiButton-root.Mui-disabled {
+  color: rgba(0, 0, 0, 0.26) !important;
+  box-shadow: none !important;
+  background-color: rgba(0, 0, 0, 0.12) !important;
+}
+
+.marquee-inner {
+  animation: marqueeScroll linear infinite;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes loading {
+  0% {
+    width: 0%;
+    margin-left: 0;
+  }
+  50% {
+    width: 70%;
+    margin-left: 30%;
+  }
+  100% {
+    width: 0%;
+    margin-left: 100%;
+  }
+}
+
+.reset-tw,
+.reset-tw * {
+  all: revert !important;
+}
+
+.cl-drawerRoot {
+  z-index: 10;
+}
+
+.css-1eex93v-MuiTooltip-tooltip {
+  background-color: rgb(52 52 50) !important;
+}
+
+.css-iglfhh-MuiTooltip-arrow {
+  color: rgb(52 52 50) !important;
+}
+
+.checkerboard-bg {
+  background-image:
+    linear-gradient(45deg, #f0f0f0 25%, transparent 25%),
+    linear-gradient(-45deg, #f0f0f0 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #f0f0f0 75%),
+    linear-gradient(-45deg, transparent 75%, #f0f0f0 75%);
+  background-size: 20px 20px;
+  background-position:
+    0 0,
+    0 10px,
+    10px -10px,
+    -10px 0px;
+}
+
+.loading-spinner {
+  border: 3px solid #f3f3f3;
+  border-top: 3px solid #059669;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.code-block pre {
+  padding: 0;
+}
+
+.code-block pre > div {
+  margin: 0 !important;
+}
+
+.code-block pre > div > div:nth-child(2) {
+  border-top: 1px solid #333 !important;
+  background-color: #161616 !important;
+}
